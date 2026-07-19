@@ -19,34 +19,34 @@ logger = logging.getLogger("weinstein.universe")
 
 # NSE's site blocks requests without browser-like headers.
 _HEADERS = {
-       "User-Agent": (
-           "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
-           "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-       ),
-       "Accept": "text/csv,application/csv,*/*",
-       "Accept-Language": "en-US,en;q=0.9",
-       "Referer": "https://www.nseindia.com/market-data/securities-available-for-trading",
-   }
+    "User-Agent": (
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/csv,application/csv,*/*",
+    "Accept-Language": "en-US,en;q=0.9",
+    "Referer": "https://www.nseindia.com/market-data/securities-available-for-trading",
+}
 
 
-   def _get_with_nse_session(url: str) -> requests.Response:
-       """NSE requires a warmed-up session (visit homepage first to get cookies)
-       before archive/CSV endpoints will respond. Falls back to a plain
-       unauthenticated request if the session warm-up itself fails (some
-       cloud egress paths can't reach the homepage but can reach the CSV
-       endpoint directly)."""
-       try:
-           session = requests.Session()
-           session.headers.update(_HEADERS)
-           session.get("https://www.nseindia.com", timeout=10)
-           time.sleep(0.5)
-           resp = session.get(url, timeout=15)
-           resp.raise_for_status()
-           return resp
-       except Exception:
-           resp = requests.get(url, headers=_HEADERS, timeout=15)
-           resp.raise_for_status()
-           return resp
+def _get_with_nse_session(url: str) -> requests.Response:
+    """NSE requires a warmed-up session (visit homepage first to get cookies)
+    before archive/CSV endpoints will respond. Falls back to a plain
+    unauthenticated request if the session warm-up itself fails (some
+    cloud egress paths can't reach the homepage but can reach the CSV
+    endpoint directly)."""
+    try:
+        session = requests.Session()
+        session.headers.update(_HEADERS)
+        session.get("https://www.nseindia.com", timeout=10)
+        time.sleep(0.5)
+        resp = session.get(url, timeout=15)
+        resp.raise_for_status()
+        return resp
+    except Exception:
+        resp = requests.get(url, headers=_HEADERS, timeout=15)
+        resp.raise_for_status()
+        return resp
 
 
 def fetch_nse_equity_list(force_refresh: bool = False) -> pd.DataFrame:
