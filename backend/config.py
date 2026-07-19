@@ -23,7 +23,7 @@ for _d in (DATA_DIR, CACHE_DIR, RESULTS_DIR, LOG_DIR):
 # Official NSE full equity list (~2000+ symbols). Downloaded fresh each run;
 # falls back to the last cached copy if NSE blocks the request (common —
 # NSE's archive endpoints require browser-like headers / can rate-limit).
-NSE_EQUITY_LIST_URL = "https://archives.nseindia.com/content/equity/EQUITY_L.csv"
+NSE_EQUITY_LIST_URL = "https://nsearchives.nseindia.com/content/equities/EQUITY_L.csv"
 NSE_EQUITY_LIST_CACHE = os.path.join(DATA_DIR, "equity_list.csv")
 
 # NSE sectoral index constituent files (published by NIFTY Indices).
